@@ -225,7 +225,6 @@ LowModelAccuracy fires when a retrained model's validation accuracy happens to f
 
 FeatureAdded, FeatureRemoved, HighResponseLatency, and DataLakeUnavailable were triggered using a temporary debug endpoint added to serving/app.py during testing (POST /debug/trigger-alert?alert_type=...), which manually increments or sets the relevant Prometheus metric so the alert condition becomes true.
 
-# EDIT THIS WHILE READING: If you removed the /debug/trigger-alert endpoint before final submission, update or remove this paragraph and the endpoint reference in serving/app.py accordingly. If you left it in, you can leave this as is.
 
 ## CI/CD Pipeline
 
@@ -256,9 +255,12 @@ The following secrets must be configured under Settings, Secrets and variables, 
 
 ## Video Demo
 
-# EDIT THIS WHILE READING: Record your demo video and paste the link here
+# Video link: 
+https://drive.google.com/file/d/1TDctdtRcl06Jjvykk8sG0GSPSkrEQeey/view?usp=drive_link
+# it got a lil long, sorry for that, watchable on 2x as well. also, by the end of the video, my aws logged out, but you can see the instance running and the status check 3/3 behind the sign in pop-up. 
+i have also added a photo of the ec2 instance thingy in my screenshots folder in my project folder that i submitted.. and yeah there was a gcr comment about link of the github repo is also to be submitted, idk where to do that, ima just put it below. thanks and bye.
+https://github.com/NUCES-ISB/course-project-SaraMeer453
 
-# Video link: [PASTE YOUR GOOGLE DRIVE OR YOUTUBE LINK HERE]
 
 The video demonstrates: live data ingestion and schema/drift logging in the terminal, a Slack alert firing, the Grafana dashboard showing live metrics, and a passing GitHub Actions workflow run.
 
