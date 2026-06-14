@@ -1,0 +1,15 @@
+.env
+venv/
+__pycache__/
+*.pkl
+*.pyc
+.DS_Store
+data/*.csv
+data/*.json
+*.egg-info/
+dist/
+build/
+mlops-key.pem
+alertmanager/alertmanager.yml
+model/*.pkl
+!model/model_v1.pkl 
