@@ -94,4 +94,6 @@ jobs:
   deploy:
     needs: build-and-push
     runs-on: ubuntu-latest
-    if: false  # EC2 instance not maintained in portfolio version
+    steps:
+      - name: Deploy skipped
+        run: echo "Deploy job disabled - EC2 instance not maintained in portfolio version"
