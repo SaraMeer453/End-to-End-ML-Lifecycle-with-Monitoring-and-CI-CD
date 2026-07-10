@@ -67,25 +67,31 @@ jobs:
   # ===========================================
   # Job 3: Deploy to AWS EC2
   # ===========================================
+  # deploy:
+  #   needs: build-and-push
+  #   runs-on: ubuntu-latest
+
+  #   steps:
+  #     - name: Deploy to EC2 via SSH
+  #       uses: appleboy/ssh-action@v1.0.3
+  #       with:
+  #         host: ${{ secrets.EC2_HOST }}
+  #         username: ${{ secrets.EC2_USER }}
+  #         key: ${{ secrets.EC2_SSH_KEY }}
+  #         script: |
+  #           docker pull ${{ secrets.DOCKER_USERNAME }}/mlops-inference:latest
+  #           docker stop mlops-api || true
+  #           docker rm mlops-api || true
+  #           docker run -d --name mlops-api --restart always -p 8000:8000 ${{ secrets.DOCKER_USERNAME }}/mlops-inference:latest
+  #           docker image prune -f
+
+  #     - name: Verify deployment
+  #       run: |
+  #         sleep 10
+  #         curl -f http://${{ secrets.EC2_HOST }}:8000/health
+
+
   deploy:
     needs: build-and-push
     runs-on: ubuntu-latest
-
-    steps:
-      - name: Deploy to EC2 via SSH
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USER }}
-          key: ${{ secrets.EC2_SSH_KEY }}
-          script: |
-            docker pull ${{ secrets.DOCKER_USERNAME }}/mlops-inference:latest
-            docker stop mlops-api || true
-            docker rm mlops-api || true
-            docker run -d --name mlops-api --restart always -p 8000:8000 ${{ secrets.DOCKER_USERNAME }}/mlops-inference:latest
-            docker image prune -f
-
-      - name: Verify deployment
-        run: |
-          sleep 10
-          curl -f http://${{ secrets.EC2_HOST }}:8000/health
+    if: false  # EC2 instance not maintained in portfolio version
